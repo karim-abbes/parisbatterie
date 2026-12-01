@@ -1,0 +1,296 @@
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+
+    <div class="plaque">
+      <i class="rivet r1"></i><i class="rivet r2"></i><i class="rivet r3"></i><i class="rivet r4"></i>
+      <div class="plaque-in">
+        <p class="plaque-num">Paris et petite couronne, depuis 2017</p>
+        <h1 id="h1">Batterie à&nbsp;plat&nbsp;? Je la change chez&nbsp;vous.</h1>
+        <p class="hero-sub">Je viens là où est votre voiture, je change la batterie en 30 minutes environ, et vous repartez. Prix annoncé avant que je parte.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-call js-call" href="tel:+33781991338" data-src="hero">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            Appeler maintenant
+          </a>
+          <a class="btn btn-ghost js-wa" href="#" data-src="hero">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+            Prix exact par WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="volt" id="volt" aria-labelledby="volt-title">
+        <div class="volt-head">
+          <p id="volt-title">Tension au repos</p>
+          <span class="volt-state" id="volt-state">Ne démarre pas</span>
+        </div>
+        <div class="volt-read"><span class="v" id="volt-v">11,8</span><span class="u">V</span></div>
+        <div class="gauge"><input type="range" id="volt-range" min="11.5" max="12.9" step="0.1" value="11.8" aria-label="Tension de votre batterie, en volts"><i id="volt-needle"></i></div>
+        <div class="gauge-scale" aria-hidden="true"><span style="left:0">11,5 V</span><span style="left:35.7%">12,0 V</span><span style="left:64.3%">12,4 V</span><span style="left:100%">12,9 V</span></div>
+        <p class="gauge-hint">Glissez le curseur sur la tension de votre batterie.</p>
+        <p class="volt-foot" id="volt-foot">Sous 12,2 V, une batterie au repos ne fait plus démarrer la voiture par temps froid. <b>Je mesure avant de changer quoi que ce soit.</b></p>
+      </div>
+      <ul class="assur">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Prix ferme annoncé avant que je parte</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Rien à payer avant que la voiture démarre</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Garantie 2 ans pièces et main-d'œuvre</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ ESTIMATEUR ============================ -->
+<section class="block" id="prix" aria-labelledby="h-prix">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-prix">Votre prix en deux questions</h2>
+      <p class="lead">Le forfait comprend la batterie neuve, le déplacement, la pose et la reprise de l'ancienne batterie. Pas de supplément le soir, le week-end ou en urgence.</p>
+    </div>
+
+    <div class="estim">
+      <form id="estim" onsubmit="return false">
+        <fieldset>
+          <legend>Votre voiture a-t-elle le Start &amp; Stop&nbsp;?</legend>
+          <p class="hint">Le moteur se coupe tout seul au feu rouge. Un bouton marqué d'un A entouré d'une flèche se trouve souvent près du levier de vitesses.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="ss" value="oui"><span>Oui</span></label>
+            <label class="choice"><input type="radio" name="ss" value="non"><span>Non</span></label>
+            <label class="choice"><input type="radio" name="ss" value="nsp"><span>Je ne sais pas</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="fs-gabarit">
+          <legend>Quel type de voiture&nbsp;?</legend>
+          <p class="hint">Sert à choisir la capacité de la batterie.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="gab" value="petite"><span>Citadine ou compacte</span></label>
+            <label class="choice"><input type="radio" name="gab" value="grande"><span>Berline, SUV, monospace ou utilitaire</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="result empty" id="result" aria-live="polite">
+        <p>Répondez aux deux questions pour voir votre forfait.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DÉROULÉ -->
+<section class="block alt" id="deroule" aria-labelledby="h-deroule">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-deroule">Comment ça se passe</h2></div>
+    <ol class="steps">
+      <li><h3>Vous m'appelez</h3><p>Ou vous m'envoyez votre plaque d'immatriculation sur WhatsApp. Avec la plaque, je sais quelle batterie demande votre voiture.</p></li>
+      <li><h3>Je vous donne le prix et l'heure</h3><p>Un forfait ferme et une heure d'arrivée, avant de partir. Pas de surprise une fois sur place.</p></li>
+      <li><h3>Je change la batterie</h3><p>Je teste d'abord batterie, démarreur et alternateur. Puis je pose la neuve, réglages conservés. Environ 30 minutes.</p></li>
+      <li><h3>Vous payez quand elle démarre</h3><p>Carte bancaire sur place ou lien de paiement par SMS. La facture arrive par e-mail.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section class="block " id="tarifs" aria-labelledby="h-tarifs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-tarifs">Forfaits tout compris</h2>
+      <p class="lead">Le prix dépend seulement de la batterie que demande votre voiture. Je vous le confirme avec la plaque, avant de partir.</p>
+    </div>
+    <table class="tarifs">
+      <thead><tr><th scope="col">Batterie</th><th scope="col">Pour quelles voitures</th><th scope="col">Forfait posé</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Standard<span>Plomb classique</span></th><td>Citadines et compactes sans Start &amp; Stop</td><td class="p"><span data-price="std">169</span> €</td></tr>
+        <tr><th scope="row">Standard grande capacité<span>Plomb classique, 70 Ah et plus</span></th><td>Berlines, SUV, monospaces, utilitaires et diesels sans Start &amp; Stop</td><td class="p"><span data-price="big">199</span> €</td></tr>
+        <tr><th scope="row">Start &amp; Stop EFB<span>Batterie renforcée</span></th><td>La plupart des voitures Start &amp; Stop</td><td class="p"><span data-price="efb">229</span> €</td></tr>
+        <tr><th scope="row">Start &amp; Stop AGM<span>Haute performance</span></th><td>Récupération d'énergie au freinage, premium, beaucoup d'hybrides</td><td class="p"><span data-price="agm">299</span> €</td></tr>
+      </tbody>
+    </table>
+    <div class="inclus">
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Batterie neuve Varta, Bosch ou autre marque adaptée au véhicule</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Déplacement compris</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Test batterie, démarreur et alternateur</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Réglages conservés pendant l'échange</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Déclaration de la batterie sur les Start &amp; Stop</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ancienne batterie reprise et recyclée</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Garantie 2 ans pièces et main-d'œuvre</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Facture avec marque et référence de la batterie</li>
+      </ul>
+      <div class="note-prix">
+        <p><b>Le prix annoncé est le prix payé.</b> Pas de frais de déplacement en plus, pas de supplément le soir, le week-end ou en urgence.</p>
+        <p>Si mon test montre que la batterie est bonne, je ne la change pas. Vous payez seulement le déplacement avec diagnostic&nbsp;: <span data-price="diag">49</span> €.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- QUI -->
+<section class="block alt" id="qui" aria-labelledby="h-qui">
+  <div class="wrap qui">
+    <div>
+      <h2 id="h-qui">Qui vient chez vous</h2>
+      <p class="quote">Je change des batteries à domicile en Île-de-France depuis 2017. C'est moi qui réponds au téléphone, et moi qui viens.</p>
+      <p>Une panne de batterie, c'est le moment où l'on a peur de tomber sur n'importe qui. Alors voici exactement ce à quoi vous pouvez vous attendre avec moi.</p>
+    </div>
+    <ul class="checks">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Une batterie neuve, jamais reconditionnée.</b> Varta, Bosch ou une autre marque adaptée à votre voiture. La marque et la référence sont écrites sur la facture.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Le prix avant le déplacement.</b> Je ne découvre pas le tarif une fois devant la voiture, et vous non plus.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Un test avant de changer quoi que ce soit.</b> Si la batterie est bonne, je vous le dis et je ne la remplace pas.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Vos réglages conservés.</b> Je branche un maintien de mémoire : radio, heure, sièges et GPS restent en place.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>2 ans de garantie, pièces et main-d'œuvre.</b> Si la batterie lâche pendant cette période, je reviens.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Vous payez à la fin.</b> Quand le moteur tourne, pas avant.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ START & STOP ============================ -->
+<section class="block" id="start-stop" aria-labelledby="h-ss">
+  <div class="wrap ss">
+    <div>
+      <h2 id="h-ss">Une Start &amp; Stop ne se contente pas d'une batterie posée</h2>
+      <p class="lead" style="margin-top:var(--s3)">Sur beaucoup de voitures récentes, le calculateur qui gère la charge doit apprendre qu'une batterie neuve est en place.</p>
+      <p>Sans cette déclaration, il continue de charger la batterie neuve comme l'ancienne, usée. Elle vieillit plus vite, et le Start &amp; Stop peut rester désactivé.</p>
+      <p>Je pose la bonne technologie, EFB ou AGM, puis je déclare la batterie avec un outil de diagnostic quand le modèle l'exige. C'est compris dans le forfait.</p>
+      <p><a class="more" href="/batterie-start-stop/">Tout savoir sur les batteries Start &amp; Stop</a></p>
+    </div>
+    <figure class="ss-fig" style="margin:0">
+      <div class="ss-row"><b>Batterie posée seule</b><span>Charge calée sur l'ancienne batterie</span></div>
+      <div class="ss-row"><b>Batterie posée et déclarée</b><span>Charge adaptée, Start &amp; Stop actif</span></div>
+      <div class="ss-row"><b>Mauvaise technologie</b><span>Une batterie standard sur une Start &amp; Stop s'use en quelques mois</span></div>
+      <figcaption>Ce que change la déclaration sur les modèles qui la demandent.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================= COMPARAISON ============================= -->
+<section class="block alt" id="comparer" aria-labelledby="h-cmp">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-cmp">Quand la voiture ne démarre plus</h2>
+      <p class="lead">Trois façons de s'en sortir, et ce que chacune demande.</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col"><span class="sr">Critère</span></th><th scope="col" class="us">Paris Batterie</th><th scope="col">Centre auto ou garage</th><th scope="col">Dépanneuse</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">La voiture doit rouler</th><td class="us">Non, je viens à elle</td><td>Oui, il faut l'amener</td><td>Non, elle est remorquée</td></tr>
+          <tr><th scope="row">Délai</th><td class="us">En général moins de 2 h</td><td>Rendez-vous, puis attente sur place</td><td>Variable, puis réparation au garage</td></tr>
+          <tr><th scope="row">Prix</th><td class="us">Forfait annoncé avant de partir</td><td>Batterie et pose, selon l'atelier</td><td>Remorquage en plus de la réparation</td></tr>
+          <tr><th scope="row">Déclaration Start &amp; Stop</th><td class="us">Comprise</td><td>Selon l'atelier</td><td>Non concernée</td></tr>
+          <tr><th scope="row">Votre temps</th><td class="us">30 minutes, là où vous êtes</td><td>Aller, attendre, revenir</td><td>Une demi-journée ou plus</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ATTENDRE -->
+<section class="block " id="attendre" aria-labelledby="h-vs">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-vs">Attendre, ou régler ça aujourd'hui</h2></div>
+    <div class="vs">
+      <div class="wait"><h3>Si vous attendez</h3><ul><li>Une batterie à plat ne se recharge pas toute seule. Demain matin, la voiture ne démarrera pas davantage.</li><li>Des câbles ou un booster la relancent pour la journée. Si elle est usée, elle vous lâche à nouveau au prochain froid.</li><li>La dépanneuse remorque la voiture au garage. Ensuite il faut y retourner, attendre, payer la batterie au tarif de l'atelier.</li><li>Une batterie qui reste vide plusieurs jours s'abîme encore plus. Elle ne se rattrape pas toujours.</li></ul></div>
+      <div class="call"><h3>Si vous m'appelez</h3><ul><li>Vous connaissez le prix en deux minutes, au téléphone.</li><li>Je viens là où est la voiture. Pas besoin de la déplacer.</li><li>Environ 30 minutes sur place, et elle redémarre.</li><li>Batterie neuve, garantie 2 ans pièces et main-d'œuvre, facture par e-mail.</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="block alt" aria-labelledby="h-apres">
+  <div class="wrap">
+    <div class="apres">
+      <h2 id="h-apres">30 minutes plus tard</h2>
+      <p>Le moteur tourne du premier coup. Au premier feu rouge, le Start &amp; Stop coupe le moteur comme avant. La radio est sur votre station, l'heure est juste. La facture est dans vos e-mails, l'ancienne batterie est partie avec moi. Vous reprenez votre journée là où elle s'était arrêtée.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ ZONE ================================ -->
+<section class="block" id="zone" aria-labelledby="h-zone">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-zone">Où j'interviens</h2>
+      <p class="lead">Chez vous, devant votre travail, dans un parking souterrain accessible. Même forfait partout, déplacement compris. Grande couronne sur demande.</p>
+    </div>
+    <div class="zone">
+      <div><h3><a href="/paris-75/">Paris (75)</a></h3><p>Les 20 arrondissements, du 1er au 20e.</p></div>
+      <div><h3><a href="/hauts-de-seine-92/">Hauts-de-Seine (92)</a></h3><p>Boulogne-Billancourt, Neuilly-sur-Seine, Levallois-Perret, Issy-les-Moulineaux, Courbevoie, Puteaux, Nanterre, Rueil-Malmaison, Colombes, Asnières-sur-Seine, Clichy, Montrouge.</p></div>
+      <div><h3><a href="/seine-saint-denis-93/">Seine-Saint-Denis (93)</a></h3><p>Saint-Denis, Saint-Ouen-sur-Seine, Aubervilliers, Pantin, Montreuil, Les Lilas, Bobigny, Bondy, Drancy, Le Blanc-Mesnil, Aulnay-sous-Bois, Noisy-le-Grand.</p></div>
+      <div><h3><a href="/val-de-marne-94/">Val-de-Marne (94)</a></h3><p>Vincennes, Saint-Mandé, Charenton-le-Pont, Ivry-sur-Seine, Vitry-sur-Seine, Villejuif, Maisons-Alfort, Créteil, Saint-Maur-des-Fossés, Nogent-sur-Marne, Fontenay-sous-Bois, Champigny-sur-Marne.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ AVIS ================================ -->
+<section class="block alt" id="avis" aria-labelledby="h-avis">
+  <div class="wrap avis">
+    <div>
+      <h2 id="h-avis">Nos avis sont sur Google</h2>
+      <p class="lead" style="margin-top:var(--s3)">Après chaque intervention, je demande au client de noter le service sur ma fiche Google. Les avis y sont publiés tels quels, je ne les choisis pas.</p>
+    </div>
+    <a class="btn btn-wa js-gbp" href="#" target="_blank" rel="noopener">Lire les avis sur Google</a>
+  </div>
+</section>
+
+<!-- ================================ FAQ ================================ -->
+<section class="block" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-faq">Questions fréquentes</h2></div>
+    <div class="faq">
+      <details><summary>En combien de temps intervenez-vous&nbsp;?</summary><p>En général dans les deux heures à Paris et en petite couronne, 7 jours sur 7 de 7 h à 21 h, selon les disponibilités du moment. Je vous confirme l'heure d'arrivée au téléphone.</p></details>
+      <details><summary>Le prix annoncé est-il le prix payé&nbsp;?</summary><p>Oui. Avec votre plaque d'immatriculation, j'identifie la batterie exacte de votre voiture et je vous annonce un forfait ferme avant de partir. Il comprend la batterie, le déplacement, la pose, la déclaration Start &amp; Stop et la reprise de l'ancienne batterie. Pas de supplément urgence.</p></details>
+      <details><summary>Et si ce n'est pas la batterie&nbsp;?</summary><p>Je teste la batterie, le démarreur et l'alternateur avant de remplacer quoi que ce soit. Si votre batterie est bonne, je ne la change pas&nbsp;: seul le déplacement avec diagnostic est facturé, <span data-price="diag">49</span> €.</p></details>
+      <details><summary>Pourquoi déclarer la nouvelle batterie sur une Start &amp; Stop&nbsp;?</summary><p>Sur beaucoup de voitures récentes, le calculateur qui gère la charge doit savoir qu'une batterie neuve a été posée. Sans cette étape, il la charge comme l'ancienne batterie usée&nbsp;: elle s'use plus vite et le Start &amp; Stop peut rester désactivé.</p></details>
+      <details><summary>Vais-je perdre mes réglages (radio, heure, GPS)&nbsp;?</summary><p>Non. Je branche un maintien de mémoire pendant l'échange&nbsp;: la voiture reste alimentée et garde ses réglages.</p></details>
+      <details><summary>Quelle batterie posez-vous&nbsp;?</summary><p>Une batterie neuve, jamais reconditionnée&nbsp;: Varta, Bosch ou une autre marque adaptée à votre voiture, de la bonne technologie (standard, EFB ou AGM) et de la bonne capacité. La marque et la référence sont écrites sur la facture.</p></details>
+      <details><summary>Que couvre la garantie&nbsp;?</summary><p>2 ans pièces et main-d'œuvre. Si la batterie présente un défaut pendant cette période, je reviens, je la teste et je la remplace sans frais si le défaut est confirmé.</p></details>
+      <details><summary>Vous intervenez dans un parking souterrain&nbsp;?</summary><p>Oui, s'il est accessible. Indiquez-moi le niveau et la hauteur maximale à l'entrée. Il faut que vous soyez présent ou que vous me donniez un accès.</p></details>
+      <details><summary>Faites-vous les voitures hybrides et électriques&nbsp;?</summary><p>Oui pour la batterie 12 volts, celle qui alimente l'électronique et permet de démarrer le système. Je ne remplace pas la batterie de traction haute tension.</p></details>
+      <details><summary>Comment se passe le paiement&nbsp;?</summary><p>Vous payez après l'intervention, une fois la voiture redémarrée, par carte bancaire sur place ou par lien de paiement envoyé par SMS. La facture vous est envoyée par e-mail.</p></details>
+      <details><summary>Que devient mon ancienne batterie&nbsp;?</summary><p>Je la reprends et je la dépose dans la filière de recyclage agréée. Vous n'avez rien à faire.</p></details>
+      <details><summary>Je peux être absent pendant l'intervention&nbsp;?</summary><p>Oui, si la voiture est accessible et que vous me laissez la clé ou ouvrez à distance. Il faudra simplement payer par lien SMS à la fin.</p></details>
+      <details><summary>Vous intervenez aussi pour les entreprises&nbsp;?</summary><p>Oui&nbsp;: flottes, véhicules de société, chauffeurs VTC. Appelez-moi pour un tarif sur plusieurs véhicules et une facture unique.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ APPEL FINAL ============================ -->
+<section class="block final" id="contact" aria-labelledby="h-final">
+  <div class="wrap final-grid">
+    <div>
+      <h2 id="h-final">Votre voiture ne démarre pas&nbsp;? Appelez maintenant.</h2>
+      <p class="lead" style="margin:var(--s3) 0 var(--s5)">Le plus rapide reste le téléphone. Si vous ne pouvez pas parler, laissez votre numéro&nbsp;: je vous rappelle dans les <span class="js-delay">15 minutes</span>, de 7 h à 21 h.</p>
+      <div class="final-ctas">
+        <a class="btn btn-call js-call" href="tel:+33781991338" data-src="final">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span class="js-phone-display">07 81 99 13 38</span>
+        </a>
+        <a class="btn btn-ghost js-wa" href="#" data-src="final">Envoyer ma plaque sur WhatsApp</a>
+      </div>
+    </div>
+
+    <form class="rappel" id="rappel" novalidate>
+      <h3>Être rappelé</h3>
+      <div class="f-grid">
+        <div><label for="f-nom">Prénom</label><input id="f-nom" name="prenom" type="text" autocomplete="given-name"></div>
+        <div><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-tel"><p class="err" id="e-tel"></p></div>
+        <div><label for="f-plaque">Plaque d'immatriculation</label><input id="f-plaque" name="plaque" type="text" autocomplete="off" placeholder="AB-123-CD" style="text-transform:uppercase"></div>
+        <div><label for="f-cp">Code postal</label><input id="f-cp" name="code_postal" type="text" inputmode="numeric" maxlength="5" required aria-describedby="e-cp"><p class="err" id="e-cp"></p></div>
+        <div class="f-full"><label for="f-quand">Quand&nbsp;?</label>
+          <select id="f-quand" name="quand">
+            <option>La voiture ne démarre pas, maintenant</option>
+            <option>Aujourd'hui</option>
+            <option>À planifier dans la semaine</option>
+          </select>
+        </div>
+      </div>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="forfait_estime" id="f-forfait">
+      <button class="btn btn-call" type="submit">Être rappelé</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <p class="legal">Vos informations servent uniquement à vous rappeler pour cette intervention. Détails dans la page <a href="/confidentialite/">confidentialité</a>.</p>
+    </form>
+  </div>
+</section>
+

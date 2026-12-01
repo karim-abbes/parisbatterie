@@ -1,0 +1,138 @@
+
+/* =================== Ajouts site multipage =================== */
+
+/* navigation */
+.mainnav{display:none;align-items:center;gap:1.4rem;margin-left:auto;margin-right:var(--s4)}
+.mainnav>a,.mainnav summary{font-weight:600;color:var(--bitume);text-decoration:none;cursor:pointer;list-style:none;padding:.4rem 0}
+.mainnav>a:hover,.mainnav summary:hover{color:var(--email)}
+.mainnav summary::-webkit-details-marker{display:none}
+.mainnav summary::after{content:"";display:inline-block;width:7px;height:7px;margin-left:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+.mainnav details{position:relative}
+.mainnav .panel{position:absolute;top:calc(100% + 10px);left:-1rem;min-width:15rem;background:var(--blanc);border:1px solid var(--pave);border-radius:var(--radius-ctrl);box-shadow:0 14px 30px -14px rgba(15,38,69,.35);padding:.5rem;display:grid}
+.mainnav .panel a{padding:.6rem .8rem;border-radius:8px;text-decoration:none;color:var(--bitume);font-weight:500}
+.mainnav .panel a:hover{background:var(--papier);color:var(--email)}
+.mainnav a[aria-current=page]{color:var(--email);box-shadow:inset 0 -2px 0 var(--borne)}
+@media (min-width:1000px){.mainnav{display:flex}}
+@media (min-width:700px) and (max-width:999px){header.site .head-call{margin-left:auto}}
+
+.mobmenu{margin-left:auto}
+.mobmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .9rem;border:2px solid var(--pave);border-radius:var(--radius-ctrl);font-weight:600;color:var(--email)}
+.mobmenu summary::-webkit-details-marker{display:none}
+.mobmenu summary svg{width:20px;height:20px}
+.mobmenu .panel{position:absolute;left:0;right:0;top:100%;background:var(--blanc);border-bottom:1px solid var(--pave);box-shadow:0 18px 30px -20px rgba(15,38,69,.5);padding:.5rem var(--s5) var(--s5);display:grid}
+.mobmenu .panel a{padding:.85rem 0;border-bottom:1px solid var(--pave);text-decoration:none;color:var(--bitume);font-weight:600}
+.mobmenu .panel a:last-child{border-bottom:0}
+.mobmenu .panel .sub{padding-left:1rem;font-weight:500;color:var(--gris)}
+@media (min-width:1000px){.mobmenu{display:none}}
+@media (min-width:700px) and (max-width:999px){.mobmenu{margin-left:var(--s3)}}
+
+/* fil d'Ariane */
+.crumbs{font-size:.92rem;color:#C6D3E4;margin:0 0 .8rem}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0}
+.crumbs li+li::before{content:"›";margin-right:.35rem;opacity:.7}
+.crumbs a{color:#E9EEF5}
+
+/* héros des pages intérieures */
+.hero .side{display:grid;gap:var(--s4)}
+.fiche{background:var(--blanc);border:1px solid var(--pave);border-radius:var(--radius-plaque);padding:var(--s5)}
+.fiche .from{font:600 1rem/1.2 var(--ff-body);color:var(--gris);margin:0}
+.fiche .big{font:700 clamp(3.4rem,10vw,4.6rem)/1 var(--ff-display);color:var(--email);margin:.2rem 0 .4rem;font-variant-numeric:tabular-nums}
+.fiche .big small{font:600 1rem var(--ff-body);color:var(--gris);margin-left:.35rem}
+.fiche p:last-child{margin:0;color:var(--gris);font-size:.98rem}
+.hero.inner h1{font-size:clamp(2.4rem,7vw,3.9rem)}
+
+/* texte courant */
+.prose{max-width:44rem}
+.prose h2{margin:0 0 var(--s4)}
+.prose h3{color:var(--email);margin:var(--s5) 0 .5rem;font-size:1.35rem}
+.prose p,.prose li{color:var(--bitume)}
+.prose ul{padding-left:1.2rem;margin:0 0 var(--s4)}
+.prose li{margin-bottom:.35rem}
+.two{display:grid;gap:var(--s6)}
+@media (min-width:900px){.two{grid-template-columns:1.15fr 1fr;align-items:start}}
+
+/* situations locales */
+.cases{display:grid;gap:var(--s5)}
+@media (min-width:800px){.cases{grid-template-columns:repeat(3,1fr)}}
+.cases article{background:var(--blanc);border-top:4px solid var(--email);border-radius:0 0 var(--radius-ctrl) var(--radius-ctrl);padding:var(--s5);box-shadow:0 1px 0 var(--pave)}
+.cases h3{font-size:1.3rem;color:var(--email);margin-bottom:.5rem}
+.cases p{margin:0;color:var(--gris)}
+
+/* attendre ou appeler */
+.vs{display:grid;gap:var(--s5)}
+@media (min-width:800px){.vs{grid-template-columns:1fr 1fr}}
+.vs>div{border-radius:var(--radius-plaque);padding:var(--s5) var(--s5) var(--s4)}
+.vs .wait{background:#FBEDEB;border:1px solid #F1CFCB}
+.vs .call{background:#EAF4EE;border:1px solid #CBE3D4}
+.vs h3{font-size:1.45rem;margin-bottom:var(--s3)}
+.vs .wait h3{color:var(--borne-deep)}
+.vs .call h3{color:var(--cadre)}
+.vs ul{list-style:none;margin:0;padding:0}
+.vs li{position:relative;padding-left:1.6rem;margin-bottom:.7rem}
+.vs li::before{position:absolute;left:0;top:0;font-weight:700}
+.vs .wait li::before{content:"✕";color:var(--borne-deep)}
+.vs .call li::before{content:"✓";color:var(--cadre)}
+
+/* 30 minutes plus tard */
+.apres{background:var(--email);color:var(--blanc);border-radius:var(--radius-plaque);padding:clamp(1.5rem,4vw,2.5rem);border:3px solid var(--cadre)}
+.apres h2{color:var(--blanc);margin-bottom:var(--s4)}
+.apres p{font-size:1.18rem;line-height:1.6;color:#E9EEF5;max-width:42rem;margin:0}
+
+/* qui vient */
+.qui{display:grid;gap:var(--s6)}
+@media (min-width:900px){.qui{grid-template-columns:1fr 1.1fr;align-items:start}}
+.qui .quote{font:600 clamp(1.4rem,3vw,1.8rem)/1.3 var(--ff-display);color:var(--email);border-left:4px solid var(--borne);padding-left:var(--s5);margin:0 0 var(--s5)}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.checks li{display:flex;gap:.6rem;align-items:flex-start}
+.checks svg{width:22px;height:22px;flex:none;color:var(--cadre);margin-top:.1rem}
+
+/* villes */
+.villes{columns:2;column-gap:var(--s5);list-style:none;padding:0;margin:0}
+@media (min-width:700px){.villes{columns:3}}
+@media (min-width:1000px){.villes{columns:4}}
+.villes li{break-inside:avoid;padding:.3rem 0;border-bottom:1px solid var(--pave);color:var(--bitume)}
+
+/* liens vers les autres pages */
+.links{display:grid;gap:var(--s3)}
+@media (min-width:700px){.links{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.links{grid-template-columns:repeat(4,1fr)}}
+.links a{display:block;padding:var(--s4) var(--s5);border:2px solid var(--pave);border-radius:var(--radius-ctrl);text-decoration:none;color:var(--email);font:700 1.25rem/1.15 var(--ff-display);background:var(--blanc)}
+.links a span{display:block;font:400 .95rem/1.35 var(--ff-body);color:var(--gris);margin-top:.25rem}
+.links a:hover{border-color:var(--email)}
+
+/* bandeau d'appel des pages intérieures */
+.cta-band{background:var(--email);color:var(--blanc)}
+.cta-band h2{color:var(--blanc)}
+.cta-band .lead{color:#DCE4EF;margin:var(--s3) 0 var(--s5)}
+.cta-band .row{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.cta-band .row .btn{flex:1 1 16rem;max-width:22rem}
+
+/* pages légales */
+.legal-page h1{font-size:clamp(2.3rem,6vw,3.4rem);color:var(--email);margin-bottom:var(--s3)}
+.legal-page .maj{color:var(--gris);margin-bottom:var(--s6)}
+.legal-page h2{font-size:1.6rem;margin:var(--s6) 0 var(--s3)}
+.legal-page .crumbs{color:var(--gris)}
+.legal-page .crumbs a{color:var(--email)}
+.legal-page table{border-collapse:collapse;width:100%;margin:0 0 var(--s4)}
+.legal-page th,.legal-page td{text-align:left;border-bottom:1px solid var(--pave);padding:.6rem .5rem;vertical-align:top}
+
+/* pied de page étendu */
+footer .wrap{grid-template-columns:1fr}
+@media (min-width:700px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){footer .wrap{grid-template-columns:1.5fr 1fr 1fr 1fr}}
+footer h2{font:700 1.15rem/1.2 var(--ff-display);color:var(--blanc);margin:0 0 .6rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:0 0 .45rem}
+footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:var(--s4);margin-top:var(--s3);font-size:.88rem;color:#9FB0C6}
+.zone h3 a{color:inherit;text-decoration:none}
+.zone h3 a:hover{text-decoration:underline}
+.more{font-weight:600;color:var(--email)}
+@media (max-width:600px){
+  .legal-page table{font-size:.92rem}
+  .legal-page th,.legal-page td{padding:.55rem .35rem;overflow-wrap:anywhere;hyphens:auto}
+}
+.mobmenu summary svg{flex:none}
+.mobmenu .panel .label{padding:.85rem 0 .3rem;font-size:.85rem;font-weight:600;color:var(--gris)}
+.mainnav .panel a[aria-current=page]{box-shadow:none;background:var(--papier)}
+@media (max-width:479px){.logo-txt{font-size:0}.logo-txt b{font-size:1.2rem}}
+.qui h2{margin-bottom:var(--s4)}
