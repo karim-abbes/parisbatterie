@@ -147,6 +147,11 @@ Pages générées : `/`, `/batterie-start-stop/`, `/paris-75/`,
   « PB - Clic WhatsApp », « PB - Formulaire rappel ». L'objectif « Contact »
   n'est pas un objectif par défaut du compte : la campagne Paris Batterie
   l'utilise seule, les campagnes Fortivan n'en dépendent pas.
+- Campagne « PB - Recherche IDF - Batterie » (créée le 7 décembre 2026 par
+  script, **en pause**) : Recherche seule, sans partenaires, 20 €/jour, CPC
+  manuel, Île-de-France (présence), 7 h–21 h, −30 % ordinateur, objectif
+  « Contact » seul, 8 groupes / 55 mots-clés / 8 annonces responsives,
+  60 exclusions, 6 accroches, 4 liens annexes, appel. Contenu dans `ads/`.
 - Pas de CSP pour l'instant (volontaire). Si on en ajoute une plus tard,
   prévoir les domaines Google Ads réels (dont `www.google.fr` et
   `googleads.g.doubleclick.net`) et tester dans la console du navigateur.
