@@ -17,7 +17,10 @@ var CONFIG = {
   ads: {
     id: "AW-18109183112",
     labels: { call_click: "knJ6CMCYhccdEIjpkLtD", whatsapp_click: "Z9SUCMOYhccdEIjpkLtD", generate_lead: "YnFHCMaYhccdEIjpkLtD" }
-  }
+  },
+  /* Microsoft Clarity : identifiant du projet (clarity.microsoft.com > Paramètres > Vue d'ensemble).
+     Chargé seulement si le visiteur a cliqué « Accepter » dans le bandeau. Vide = jamais chargé. */
+  clarity: ""
 };
 
 (function(){
@@ -37,10 +40,20 @@ var CONFIG = {
 
   /* ---------- bandeau de consentement (Consent Mode v2) ---------- */
   function getConsent(){ try { return localStorage.getItem("pb_consent"); } catch(e){ return null; } }
+  /* Clarity : enregistrement des visites, uniquement après « Accepter ». */
+  function loadClarity(){
+    if (!CONFIG.clarity || window.clarity) return;
+    window.clarity = function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.clarity.ms/tag/" + CONFIG.clarity;
+    document.head.appendChild(s);
+  }
   function setConsent(v){
     try { localStorage.setItem("pb_consent", v); } catch(e){}
     if (typeof window.gtag === "function") window.gtag("consent", "update", {
       ad_storage:v, ad_user_data:v, ad_personalization:v, analytics_storage:v });
+    if (v === "granted") loadClarity();
+    else if (typeof window.clarity === "function") window.clarity("consent", false);
   }
   function showBanner(){
     if (document.getElementById("cookie")) return;
@@ -58,6 +71,7 @@ var CONFIG = {
     document.body.appendChild(b);
   }
   if (!getConsent()) showBanner();
+  else if (getConsent() === "granted") loadClarity();
   $$(".js-cookies").forEach(function(a){
     a.addEventListener("click", function(e){ e.preventDefault(); showBanner(); });
   });

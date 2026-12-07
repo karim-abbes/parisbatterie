@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site")
 SITE = "https://parisbatterie.fr"
 TODAY = date.today().isoformat()  # date des <lastmod> du sitemap
-V = "20261207c"  # version des fichiers CSS/JS (à changer après modification)
+V = "20261207d"  # version des fichiers CSS/JS (à changer après modification)
 TEL_I, TEL_D, EMAIL = "+33781991338", "07 81 99 13 38", "contact@parisbatterie.fr"
 BIZ_ID = SITE + "/#entreprise"
 ADS_ID = "AW-18109183112"  # compte Google Ads (le même que Fortivan, campagne séparée)
@@ -723,6 +723,7 @@ CONFID = f"""
   <li>WhatsApp (Meta), si vous choisissez de nous écrire par ce moyen.</li>
   <li>Le prestataire de paiement par carte ou par lien, pour le paiement.</li>
   <li>Google Ireland Limited (Google Ads), pour mesurer si les annonces amènent des contacts : voir la partie cookies ci-dessous.</li>
+  <li>Microsoft Ireland Operations Limited (Microsoft Clarity), pour comprendre comment le site est utilisé, seulement si vous acceptez les cookies : voir ci-dessous.</li>
 </ul>
 
 <h2 id="cookies">Cookies et mesure des annonces</h2>
@@ -732,6 +733,7 @@ CONFID = f"""
   <li><b>Si vous refusez</b> : aucun cookie n'est déposé. Google reçoit seulement un signal anonyme, sans cookie ni identifiant, indiquant qu'une page a été vue ou qu'un contact a eu lieu.</li>
 </ul>
 <p>Base légale : votre consentement. Votre choix est gardé dans votre navigateur. Vous pouvez le changer à tout moment avec le lien « Gérer les cookies » en bas de chaque page. Google traite ces données selon ses propres règles : <a href="https://policies.google.com/technologies/ads?hl=fr" rel="noopener">policies.google.com/technologies/ads</a>.</p>
+<p><b>Microsoft Clarity</b>, seulement si vous acceptez dans le bandeau : cet outil enregistre de façon anonyme votre parcours sur le site (pages vues, défilement, clics) pour que je voie ce qui bloque ou ce qui manque. Les champs du formulaire sont masqués : ce que vous y tapez n'est pas enregistré. Ses cookies sont gardés 13 mois au plus. Si vous refusez, Clarity n'est pas chargé. Microsoft traite ces données selon ses propres règles : <a href="https://privacy.microsoft.com/fr-fr/privacystatement" rel="noopener">privacy.microsoft.com</a>.</p>
 <p>Les polices de caractères sont hébergées sur le site lui-même. Aucun autre outil de mesure d'audience n'est utilisé.</p>
 
 <h2>Vos droits</h2>
