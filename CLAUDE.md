@@ -142,6 +142,11 @@ Pages générées : `/`, `/batterie-start-stop/`, `/paris-75/`,
   l'envoi. Libellés de conversion dans `CONFIG.ads.labels` (`call_click`,
   `whatsapp_click`, `generate_lead`) ; un libellé vide = rien n'est envoyé.
   Tout changement de mesure se fait avec la mise à jour de `/confidentialite/`.
+- Actions de conversion Google Ads (créées le 7 décembre 2026, catégorie
+  « Contact », valeur 40 €, une par clic) : « PB - Clic appel »,
+  « PB - Clic WhatsApp », « PB - Formulaire rappel ». L'objectif « Contact »
+  n'est pas un objectif par défaut du compte : la campagne Paris Batterie
+  l'utilise seule, les campagnes Fortivan n'en dépendent pas.
 - Pas de CSP pour l'instant (volontaire). Si on en ajoute une plus tard,
   prévoir les domaines Google Ads réels (dont `www.google.fr` et
   `googleads.g.doubleclick.net`) et tester dans la console du navigateur.

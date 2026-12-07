@@ -16,7 +16,7 @@ var CONFIG = {
      (Outils > Conversions > l'action > Configuration de la balise). Vide = non envoyée. */
   ads: {
     id: "AW-18109183112",
-    labels: { call_click: "", whatsapp_click: "", generate_lead: "" }
+    labels: { call_click: "knJ6CMCYhccdEIjpkLtD", whatsapp_click: "Z9SUCMOYhccdEIjpkLtD", generate_lead: "YnFHCMaYhccdEIjpkLtD" }
   }
 };
 
