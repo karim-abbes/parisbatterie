@@ -9,9 +9,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site")
 SITE = "https://parisbatterie.fr"
 TODAY = date.today().isoformat()  # date des <lastmod> du sitemap
-V = "20261201"  # version des fichiers CSS/JS (à changer après modification)
+V = "20261207"  # version des fichiers CSS/JS (à changer après modification)
 TEL_I, TEL_D, EMAIL = "+33781991338", "07 81 99 13 38", "contact@parisbatterie.fr"
 BIZ_ID = SITE + "/#entreprise"
+ADS_ID = "AW-18109183112"  # compte Google Ads (le même que Fortivan, campagne séparée)
+
+# Consent Mode v2 (mode avancé) : tout est refusé par défaut, la balise n'écrit
+# aucun cookie tant que le visiteur n'a pas accepté dans le bandeau (site.js).
+GTAG = f"""<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+(function(){{var c=null;try{{c=localStorage.getItem("pb_consent");}}catch(e){{}}var g=c==="granted"?"granted":"denied";
+gtag("consent","default",{{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g,wait_for_update:500}});}})();
+gtag("set","ads_data_redaction",true);gtag("set","url_passthrough",true);
+gtag("js",new Date());gtag("config","{ADS_ID}");
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={ADS_ID}"></script>
+"""
 
 ICON_TEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
 ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'
@@ -57,7 +70,7 @@ def head(p):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{FAVICON}">
+{GTAG}<link rel="icon" href="{FAVICON}">
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={V}">
 <script type="application/ld+json">
@@ -118,7 +131,7 @@ def footer():
         <li><a href="/batterie-start-stop/">Batterie Start &amp; Stop</a></li>
         <li><a href="/#deroule">Comment ça se passe</a></li>
         <li><a href="/#faq">Questions fréquentes</a></li>
-        <li><a class="js-gbp" href="https://maps.app.goo.gl/mFaKsCkPHjoSyPVQ8" target="_blank" rel="noopener">Avis Google</a></li>
+        <li><a href="/#avis">Avis clients</a></li>
       </ul>
     </div>
     <div>
@@ -127,6 +140,7 @@ def footer():
         <li><a href="/mentions-legales/">Mentions légales</a></li>
         <li><a href="/cgv/">Conditions générales de vente</a></li>
         <li><a href="/confidentialite/">Confidentialité</a></li>
+        <li><a href="/confidentialite/#cookies" class="js-cookies">Gérer les cookies</a></li>
       </ul>
     </div>
     <p class="copy">© {date.today().year} Paris Batterie. Prix TTC, TVA non applicable (art. 293 B du CGI).</p>
@@ -258,6 +272,11 @@ def prices_block(bg="", title="Les prix, déplacement compris"):
         <p><b>Le prix annoncé est le prix payé.</b> Pas de frais de déplacement en plus, pas de supplément le soir, le week-end ou en urgence.</p>
         <p>Si mon test montre que la batterie est bonne, je ne la change pas. Vous payez seulement le déplacement avec diagnostic&nbsp;: <span data-price="diag">49</span> €.</p>
       </div>
+    </div>
+    <div class="redem" id="redemarrage">
+      <h3>Juste besoin de redémarrer&nbsp;?</h3>
+      <p>Phares oubliés, voiture restée longtemps au parking&nbsp;: la batterie est vide mais pas forcément morte. Je viens la redémarrer au booster et je la teste sur place. Si elle est usée, je vous le dis et vous décidez&nbsp;; si elle est bonne, vous repartez.</p>
+      <p class="redem-prix">Redémarrage sur place <b>à partir de <span data-price="restart">49</span> €</b>, prix ferme annoncé avant que je parte.</p>
     </div>
   </div>
 </section>"""
@@ -585,13 +604,13 @@ def legal_page(path, title, h1, desc, body, crumb):
   <div class="wrap prose">
     {crumbs_html(crumbs)}
     <h1>{h1}</h1>
-    <p class="maj">Dernière mise à jour : 1er décembre 2026</p>
+    <p class="maj">Dernière mise à jour : 7 décembre 2026</p>
     {body}
   </div>
 </section>"""
     return dict(path=path, title=title, desc=desc, main=main, ld=[crumbs_ld(crumbs)], zone="")
 
-EDITEUR = ("GGOAT, entrepreneur individuel (EI)<br>SIRET 510 542 533 00029<br>52 allée du Luxembourg, 93320 Les Pavillons-sous-Bois<br>"
+EDITEUR = ("Abdelkarim Chaati, entrepreneur individuel (EI), GGOAT<br>SIRET 510 542 533 00029<br>52 allée du Luxembourg, 93320 Les Pavillons-sous-Bois<br>"
            f'Téléphone : {TEL_D}<br>E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a><br>TVA non applicable, art. 293 B du CGI')
 
 MENTIONS = f"""
@@ -601,17 +620,17 @@ MENTIONS = f"""
 <h2>Hébergeur</h2>
 <p>LWS (Ligne Web Services)<br>10 rue Penthièvre, 75008 Paris<br>Téléphone : 01 77 62 30 03</p>
 <h2>Activité</h2>
-<p>Fourniture et remplacement de batteries 12 volts de véhicules automobiles, sur le lieu où se trouve le véhicule, à Paris et en petite couronne. Les conditions de vente sont détaillées dans les <a href="/cgv/">conditions générales de vente</a>.</p>
-<h2>Médiation de la consommation</h2>
-<p>En cas de litige, vous pouvez d'abord nous écrire à <a href="mailto:{EMAIL}">{EMAIL}</a>. Si aucune solution n'est trouvée, vous pouvez saisir gratuitement le médiateur de la consommation : CM2C, 49 rue de Ponthieu, 75008 Paris, <a href="https://www.cm2c.net" rel="noopener">www.cm2c.net</a>.</p>
+<p>Fourniture et remplacement de batteries 12 volts de véhicules automobiles, et redémarrage de véhicules dont la batterie est déchargée, sur le lieu où se trouve le véhicule, à Paris et en petite couronne. Les conditions de vente sont détaillées dans les <a href="/cgv/">conditions générales de vente</a>.</p>
+<h2>Réclamations</h2>
+<p>En cas de problème, écrivez à <a href="mailto:{EMAIL}">{EMAIL}</a> ou appelez le {TEL_D}. Je vous réponds sous 7 jours.</p>
 <h2>Propriété intellectuelle</h2>
 <p>Les textes, la mise en page et le logo de ce site appartiennent à l'éditeur. Toute reproduction sans autorisation est interdite.</p>
 <h2>Données personnelles</h2>
-<p>La façon dont vos données sont utilisées est expliquée dans la page <a href="/confidentialite/">confidentialité</a>. Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience.</p>
+<p>La façon dont vos données sont utilisées, et le cookie Google Ads déposé seulement avec votre accord, sont expliqués dans la page <a href="/confidentialite/">confidentialité</a>.</p>
 """
 
 CGV = f"""
-<p>Ces conditions s'appliquent à toutes les interventions de remplacement de batterie réalisées sous le nom commercial Paris Batterie, pour les particuliers comme pour les professionnels.</p>
+<p>Ces conditions s'appliquent à toutes les interventions de remplacement de batterie et de redémarrage réalisées sous le nom commercial Paris Batterie, pour les particuliers comme pour les professionnels.</p>
 
 <h2>1. Le prestataire</h2>
 <p>{EDITEUR}</p>
@@ -619,6 +638,7 @@ CGV = f"""
 <h2>2. Le service</h2>
 <p>Paris Batterie fournit et pose des batteries 12 volts neuves de véhicules automobiles, là où se trouve le véhicule : domicile, lieu de travail, parking accessible, à Paris et dans les Hauts-de-Seine, la Seine-Saint-Denis et le Val-de-Marne. Les interventions en grande couronne se font sur demande.</p>
 <p>L'intervention comprend : le test de la batterie, du démarreur et de l'alternateur, la fourniture d'une batterie neuve adaptée au véhicule (Varta, Bosch ou autre marque selon le modèle), la pose avec maintien de mémoire, la déclaration de la batterie au calculateur lorsque le véhicule l'exige, la reprise et le recyclage de l'ancienne batterie, et la facture envoyée par e-mail.</p>
+<p>Paris Batterie propose aussi le redémarrage sur place d'un véhicule dont la batterie est déchargée (au booster), avec un test de la batterie. Si le test montre que la batterie doit être remplacée, le client en est informé et aucun remplacement n'est fait sans son accord.</p>
 <p>Le remplacement de la batterie de traction haute tension des véhicules hybrides ou électriques n'est pas proposé.</p>
 
 <h2>3. Commande</h2>
@@ -633,7 +653,9 @@ CGV = f"""
   <tr><th>Batterie Start &amp; Stop EFB</th><td>229 €</td></tr>
   <tr><th>Batterie Start &amp; Stop AGM</th><td>299 €</td></tr>
   <tr><th>Déplacement avec diagnostic, sans remplacement</th><td>49 €</td></tr>
+  <tr><th>Redémarrage sur place, avec test de la batterie</th><td>à partir de 49 €</td></tr>
 </table>
+<p>Le prix exact du redémarrage est annoncé au client avant le départ du technicien et ne change plus ensuite.</p>
 <p>Ces forfaits comprennent la batterie, le déplacement, la pose, la déclaration au calculateur si nécessaire et la reprise de l'ancienne batterie. Il n'y a pas de supplément le soir, le week-end ou en urgence.</p>
 <p>Si le test montre que la batterie est en bon état, elle n'est pas remplacée. Seul le déplacement avec diagnostic est facturé (49 €).</p>
 <p>Si le client est absent au rendez-vous convenu, si le véhicule n'est pas accessible, ou si le client annule après le départ du technicien, le déplacement est facturé 49 €.</p>
@@ -664,8 +686,8 @@ CGV = f"""
 <h2>11. Données personnelles</h2>
 <p>Les données du client sont utilisées pour réaliser l'intervention et la facturer. Leur traitement est décrit dans la page <a href="/confidentialite/">confidentialité</a>.</p>
 
-<h2>12. Réclamations et médiation</h2>
-<p>Toute réclamation peut être adressée à <a href="mailto:{EMAIL}">{EMAIL}</a> ou au {TEL_D}. Si la réclamation écrite n'a pas abouti, le consommateur peut saisir gratuitement le médiateur de la consommation : CM2C, 49 rue de Ponthieu, 75008 Paris, <a href="https://www.cm2c.net" rel="noopener">www.cm2c.net</a>.</p>
+<h2>12. Réclamations</h2>
+<p>Toute réclamation peut être adressée à <a href="mailto:{EMAIL}">{EMAIL}</a> ou au {TEL_D}. Une réponse est apportée sous 7 jours.</p>
 
 <h2>13. Droit applicable</h2>
 <p>Ces conditions sont soumises au droit français. En cas de litige avec un professionnel, et à défaut d'accord amiable, le tribunal compétent est celui du siège du prestataire. Le consommateur peut saisir le tribunal de son domicile ou du lieu de l'intervention.</p>
@@ -680,7 +702,7 @@ CONFID = f"""
 <h2>Les informations recueillies</h2>
 <ul>
   <li><b>Formulaire de rappel</b> : prénom, numéro de téléphone, plaque d'immatriculation, code postal, urgence de la demande, forfait estimé.</li>
-  <li><b>Téléphone et WhatsApp</b> : votre numéro et ce que vous nous écrivez (plaque, adresse d'intervention).</li>
+  <li><b>Téléphone et WhatsApp</b> : votre numéro et ce que vous m'écrivez (plaque, adresse d'intervention).</li>
   <li><b>Intervention et facture</b> : nom, adresse d'intervention, e-mail, véhicule, batterie posée, montant payé.</li>
 </ul>
 
@@ -691,7 +713,7 @@ CONFID = f"""
   <tr><td>Réaliser l'intervention et gérer la garantie</td><td>Le contrat</td><td>3 ans après la fin de la garantie</td></tr>
   <tr><td>Établir et conserver les factures</td><td>Obligation légale</td><td>10 ans</td></tr>
 </table>
-<p>Vos informations ne sont ni vendues ni utilisées pour de la publicité.</p>
+<p>Vos informations ne sont ni vendues ni utilisées pour vous envoyer de la publicité.</p>
 
 <h2>Qui y a accès</h2>
 <ul>
@@ -700,10 +722,17 @@ CONFID = f"""
   <li>LWS, hébergeur du site, en France.</li>
   <li>WhatsApp (Meta), si vous choisissez de nous écrire par ce moyen.</li>
   <li>Le prestataire de paiement par carte ou par lien, pour le paiement.</li>
+  <li>Google Ireland Limited (Google Ads), pour mesurer si les annonces amènent des contacts : voir la partie cookies ci-dessous.</li>
 </ul>
 
-<h2>Cookies</h2>
-<p>Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience. Les polices de caractères sont hébergées sur le site lui-même : aucune information n'est envoyée à Google en le consultant. Si un outil de mesure était ajouté, un bandeau vous demanderait votre accord au préalable.</p>
+<h2 id="cookies">Cookies et mesure des annonces</h2>
+<p>Je fais de la publicité sur Google. Pour savoir si une annonce m'a amené un appel, un message WhatsApp ou une demande de rappel, le site utilise la balise Google Ads.</p>
+<ul>
+  <li><b>Si vous acceptez</b> dans le bandeau : Google dépose un cookie publicitaire qui relie votre clic sur l'annonce à votre prise de contact. Il est gardé 13 mois au plus.</li>
+  <li><b>Si vous refusez</b> : aucun cookie n'est déposé. Google reçoit seulement un signal anonyme, sans cookie ni identifiant, indiquant qu'une page a été vue ou qu'un contact a eu lieu.</li>
+</ul>
+<p>Base légale : votre consentement. Votre choix est gardé dans votre navigateur. Vous pouvez le changer à tout moment avec le lien « Gérer les cookies » en bas de chaque page. Google traite ces données selon ses propres règles : <a href="https://policies.google.com/technologies/ads?hl=fr" rel="noopener">policies.google.com/technologies/ads</a>.</p>
+<p>Les polices de caractères sont hébergées sur le site lui-même. Aucun autre outil de mesure d'audience n'est utilisé.</p>
 
 <h2>Vos droits</h2>
 <p>Vous pouvez demander à consulter, corriger ou supprimer vos informations, vous opposer à leur utilisation ou en limiter l'usage. Écrivez à <a href="mailto:{EMAIL}">{EMAIL}</a>. Une réponse vous est apportée dans un délai d'un mois.</p>
@@ -718,7 +747,7 @@ def home_page():
     faq = [(clean(q), clean(a)) for q, a in faqs]
     ld = [
         {"@type": "AutoRepair", "@id": BIZ_ID, "name": "Paris Batterie", "url": SITE + "/",
-         "image": SITE + "/assets/images/og-image.jpg", "telephone": TEL_I, "email": EMAIL, "priceRange": "169 € – 299 €",
+         "image": SITE + "/assets/images/og-image.jpg", "telephone": TEL_I, "email": EMAIL, "priceRange": "49 € – 299 €",
          "foundingDate": "2017",
          "address": {"@type": "PostalAddress", "streetAddress": "52 allée du Luxembourg", "postalCode": "93320",
                      "addressLocality": "Les Pavillons-sous-Bois", "addressRegion": "Île-de-France", "addressCountry": "FR"},
@@ -736,7 +765,9 @@ def home_page():
              {"@type": "Offer", "name": "Batterie standard grande capacité", "price": "199", "priceCurrency": "EUR"},
              {"@type": "Offer", "name": "Batterie Start & Stop EFB", "price": "229", "priceCurrency": "EUR"},
              {"@type": "Offer", "name": "Batterie Start & Stop AGM", "price": "299", "priceCurrency": "EUR"},
-             {"@type": "Offer", "name": "Déplacement avec diagnostic, batterie non remplacée", "price": "49", "priceCurrency": "EUR"}]},
+             {"@type": "Offer", "name": "Déplacement avec diagnostic, batterie non remplacée", "price": "49", "priceCurrency": "EUR"},
+             {"@type": "Offer", "name": "Redémarrage sur place au booster, avec test de la batterie",
+              "priceSpecification": {"@type": "PriceSpecification", "minPrice": "49", "priceCurrency": "EUR"}}]},
         faq_ld(faq),
     ]
     script = f'<script src="/assets/js/home.js?v={V}"></script>\n'
@@ -773,11 +804,11 @@ def main():
 
     pages = [home_page(), ss_page()] + [dept_page(s) for s, _, _ in DEPTS] + [
         legal_page("/mentions-legales/", "Mentions légales | Paris Batterie", "Mentions légales",
-                   "Mentions légales du site Paris Batterie : éditeur, hébergeur, médiation de la consommation.", MENTIONS, "Mentions légales"),
+                   "Mentions légales du site Paris Batterie : éditeur, hébergeur, réclamations, données personnelles.", MENTIONS, "Mentions légales"),
         legal_page("/cgv/", "Conditions générales de vente | Paris Batterie", "Conditions générales de vente",
                    "Conditions générales de vente de Paris Batterie : prix, paiement après intervention, garantie 2 ans pièces et main-d'œuvre.", CGV, "Conditions générales de vente"),
         legal_page("/confidentialite/", "Confidentialité et données personnelles | Paris Batterie", "Confidentialité",
-                   "Comment Paris Batterie utilise vos données : rappel, intervention, facture. Aucun cookie publicitaire.", CONFID, "Confidentialité"),
+                   "Comment Paris Batterie utilise vos données : rappel, intervention, facture, cookie Google Ads avec votre accord.", CONFID, "Confidentialité"),
         notfound_page(),
     ]
     for p in pages:

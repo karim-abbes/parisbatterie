@@ -26,7 +26,7 @@ domicile, au travail ou au parking, à Paris et en petite couronne.
 |---|---|
 | Nom commercial | Paris Batterie |
 | Éditeur | GGOAT, entrepreneur individuel (EI) |
-| Nom et prénom de l'entrepreneur | **À COMPLÉTER** (l'utilisateur les donnera plus tard ; obligatoires pour un EI dans les mentions légales et les CGV) |
+| Nom et prénom de l'entrepreneur | Abdelkarim Chaati (confirmé par l'utilisateur le 7 décembre 2026) |
 | SIRET | 510 542 533 00029 |
 | Adresse | 52 allée du Luxembourg, 93320 Les Pavillons-sous-Bois |
 | TVA | Franchise en base, art. 293 B du CGI : prix TTC, aucune TVA facturée |
@@ -35,20 +35,22 @@ domicile, au travail ou au parking, à Paris et en petite couronne.
 | Formulaire | Formspree `https://formspree.io/f/myewqqvl` (envoi en AJAX) |
 | Fiche Google | https://maps.app.goo.gl/mFaKsCkPHjoSyPVQ8 |
 | Hébergeur | LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris, 01 77 62 30 03 |
-| Médiateur | CM2C, 49 rue de Ponthieu, 75008 Paris, www.cm2c.net — **affiché mais inscription pas encore faite** : l'utilisateur doit s'inscrire ou en choisir un autre |
+| Médiateur | **Aucun affiché** (retiré le 7 décembre 2026, l'inscription CM2C n'était pas faite). L'obligation légale de proposer un médiateur demeure : à remettre quand l'utilisateur aura adhéré. |
+| Google Ads | Compte 273-325-1821 (le même que Fortivan, campagne séparée), balise `AW-18109183112` |
 
 ## Offre et règles commerciales
 
-- Service unique : fourniture et pose de batteries 12 V neuves de voiture,
-  sur le lieu où se trouve le véhicule. Pas de batterie de traction haute
-  tension (hybrides, électriques).
+- Services : fourniture et pose de batteries 12 V neuves de voiture, sur le
+  lieu où se trouve le véhicule ; **redémarrage sur place au booster** avec
+  test de la batterie, **à partir de 49 €** (prix ferme annoncé avant le
+  départ). Pas de batterie de traction haute tension (hybrides, électriques).
 - Zone : Paris (75), Hauts-de-Seine (92), Seine-Saint-Denis (93),
   Val-de-Marne (94). Grande couronne sur demande.
 - Horaires affichés : 7 jours sur 7, de 7 h à 21 h. Délai : « en général
   moins de 2 h, selon disponibilités ». Durée : environ 30 minutes sur place.
 - Prix TTC, déplacement compris : standard 169 €, standard grande capacité
   199 €, Start & Stop EFB 229 €, Start & Stop AGM 299 €, déplacement avec
-  diagnostic sans remplacement 49 €. Même montant de 49 € si le client est
+  diagnostic sans remplacement 49 €, redémarrage à partir de 49 €. Même montant de 49 € si le client est
   absent ou annule après le départ. Pas de supplément soir, week-end, urgence.
 - Paiement **après** l'intervention, sans acompte : carte sur place ou lien
   de paiement par SMS ; virement pour les professionnels.
@@ -80,7 +82,11 @@ domicile, au travail ou au parking, à Paris et en petite couronne.
   - **aversion à la perte** : bloc « Attendre, ou régler ça aujourd'hui » ;
   - **projection après résolution** : bloc « 30 minutes plus tard ».
 - **Intégrité** : aucun avis, chiffre ou témoignage inventé. Pas de schema
-  `Review` ni `AggregateRating` tant qu'il n'y a pas de vrais avis.
+  `Review` ni `AggregateRating` (le site n'affiche qu'une sélection d'avis).
+- **Avis** : la section `#avis` de l'accueil affiche les 2 avis Google les
+  plus récents, recopiés tels quels, avec le critère affiché (« les plus
+  récents »). Ne pas écrire « je ne les choisis pas ». Pas de lien vers la
+  fiche Google pour l'instant (décision de l'utilisateur).
 - Pas de photo d'intervention générée par IA présentée comme réelle. Les
   vraies photos et vidéos de clients viendront plus tard (avec l'accord
   écrit des clients, plaques floutées, sous-titres incrustés, vidéos
@@ -123,15 +129,19 @@ Pages générées : `/`, `/batterie-start-stop/`, `/paris-75/`,
 - **Liens internes en chemin absolu et URL propre** : `/paris-75/`,
   `/#tarifs`, jamais `index.html` ni `../`.
 - **Polices auto-hébergées** (`static/assets/fonts/`, Barlow et Barlow
-  Condensed, OFL). Ne jamais remettre Google Fonts : la page confidentialité
-  affirme qu'aucune donnée n'est envoyée à Google.
+  Condensed, OFL). Ne jamais remettre Google Fonts.
 - Dans le CSS commun, les URL de polices sont **absolues** (`/assets/fonts/…`).
   En relatif, elles casseraient depuis `/assets/css/`.
-- **Aucun cookie ni tracking** aujourd'hui, donc pas de bandeau. Le jour où
-  l'on ajoute Google Ads ou une mesure d'audience : bandeau de consentement
-  (Consent Mode v2) **et** mise à jour de `/confidentialite/` dans le même
-  changement. Les événements `call_click`, `whatsapp_click`,
-  `estimate_shown` et `generate_lead` sont déjà envoyés dans `dataLayer`.
+- **Google Ads (depuis le 7 décembre 2026)** : balise `gtag.js` dans le
+  `<head>` (constante `GTAG` de `tools/build.py`), **Consent Mode v2 en mode
+  avancé** : tout refusé par défaut, bandeau Refuser/Accepter de même poids
+  (`site.js`), choix gardé dans `localStorage` (`pb_consent`), lien « Gérer
+  les cookies » dans le pied de page. Les conversions sont **toujours**
+  envoyées (`track()` dans `site.js`) : sans accord, Google ne reçoit qu'un
+  signal sans cookie. Ne jamais remettre de condition de consentement devant
+  l'envoi. Libellés de conversion dans `CONFIG.ads.labels` (`call_click`,
+  `whatsapp_click`, `generate_lead`) ; un libellé vide = rien n'est envoyé.
+  Tout changement de mesure se fait avec la mise à jour de `/confidentialite/`.
 - Pas de CSP pour l'instant (volontaire). Si on en ajoute une plus tard,
   prévoir les domaines Google Ads réels (dont `www.google.fr` et
   `googleads.g.doubleclick.net`) et tester dans la console du navigateur.
@@ -171,8 +181,8 @@ Pages générées : `/`, `/batterie-start-stop/`, `/paris-75/`,
 
 ## Reste à faire (côté utilisateur)
 
-- Nom et prénom de l'entrepreneur dans les mentions légales et les CGV.
-- Inscription réelle au médiateur CM2C, ou choix d'un autre.
+- Adhérer à un médiateur de la consommation, puis le remettre dans les
+  mentions légales et les CGV.
 - Relecture juridique des CGV (droit de rétractation, garantie).
 - Ajouter le site dans Google Search Console, envoyer `sitemap.xml`, mettre le
   lien du site sur la fiche Google.
@@ -188,3 +198,6 @@ Pages générées : `/`, `/batterie-start-stop/`, `/paris-75/`,
   Elle n'est pas dans ce dépôt.
 - 1er décembre 2026 : passage au site multipage (accueil, Start & Stop,
   4 départements, pages légales), rédaction en « je ».
+- 7 décembre 2026 : balise Google Ads + bandeau de consentement, offre
+  redémarrage (à partir de 49 €), 2 avis Google, nom de l'entrepreneur,
+  médiateur retiré.

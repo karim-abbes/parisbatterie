@@ -193,9 +193,28 @@ legend{font:700 1.35rem/1.1 var(--ff-display);color:var(--bitume);margin-bottom:
 .zone p{color:var(--gris);font-size:.98rem;margin:0}
 
 /* avis */
-.avis{display:grid;gap:var(--s5);align-items:center}
-@media (min-width:800px){.avis{grid-template-columns:1.3fr 1fr}}
-.avis .btn{justify-self:start}
+.avis-list{display:grid;gap:var(--s4)}
+@media (min-width:700px){.avis-list{grid-template-columns:1fr 1fr}}
+.avis-card{margin:0;background:var(--blanc);border:1px solid var(--pave);border-radius:var(--radius-plaque);padding:var(--s5)}
+.avis-card .stars{margin:0 0 var(--s2);color:#E3A008;font-size:1.25rem;letter-spacing:.1em}
+.avis-card blockquote{margin:0 0 var(--s3);font-size:1.12rem}
+.avis-card blockquote p{margin:0}
+.avis-card .no-txt{margin:0 0 var(--s3);color:var(--gris);font-style:italic}
+.avis-card figcaption{font-weight:600;color:var(--gris)}
+
+/* redémarrage */
+.redem{margin-top:var(--s6);background:var(--blanc);border:2px solid var(--email);border-radius:var(--radius-plaque);padding:var(--s5)}
+.redem h3{font-size:1.6rem;color:var(--email);margin-bottom:var(--s3)}
+.redem p{margin:0 0 var(--s3);max-width:46rem}
+.redem .redem-prix{margin:0;font-size:1.15rem}
+
+/* bandeau cookies */
+.cookie{position:fixed;left:.75rem;right:.75rem;bottom:calc(80px + env(safe-area-inset-bottom));z-index:60;max-width:30rem;margin:0 auto;background:var(--blanc);color:var(--bitume);border:1px solid #C9CFD9;border-radius:var(--radius-ctrl);box-shadow:0 14px 30px -12px rgba(15,38,69,.45);padding:var(--s4)}
+.cookie p{margin:0 0 var(--s3);font-size:.98rem}
+.cookie-btns{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.btn-cookie{min-height:46px;background:var(--blanc);color:var(--email);border-color:var(--email);font-size:1rem}
+.btn-cookie:hover{background:var(--pave)}
+@media (min-width:900px){.cookie{left:auto;right:1rem;bottom:1rem;margin:0}}
 
 /* FAQ */
 .faq{max-width:46rem}

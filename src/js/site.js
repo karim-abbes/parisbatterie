@@ -11,18 +11,56 @@ var CONFIG = {
   formspree:    "https://formspree.io/f/myewqqvl",
   gbpUrl:       "https://maps.app.goo.gl/mFaKsCkPHjoSyPVQ8",
   callbackDelay:"15 minutes",
-  prices: { std:169, big:199, efb:229, agm:299, diag:49 }
+  prices: { std:169, big:199, efb:229, agm:299, diag:49, restart:49 },
+  /* Google Ads : identifiant du compte et libellé de chaque action de conversion
+     (Outils > Conversions > l'action > Configuration de la balise). Vide = non envoyée. */
+  ads: {
+    id: "AW-18109183112",
+    labels: { call_click: "", whatsapp_click: "", generate_lead: "" }
+  }
 };
 
 (function(){
   "use strict";
   var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 
+  /* Envoi toujours fait, même sans consentement : en mode avancé, Google ne reçoit
+     alors qu'un signal sans cookie. Ne jamais remettre de condition de consentement ici. */
   function track(name, params){
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(Object.assign({event:name}, params||{}));
-    if (typeof window.gtag === "function") window.gtag("event", name, params||{});
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", name, params||{});
+    var label = CONFIG.ads.labels[name];
+    if (label) window.gtag("event", "conversion", { send_to: CONFIG.ads.id + "/" + label });
   }
+
+  /* ---------- bandeau de consentement (Consent Mode v2) ---------- */
+  function getConsent(){ try { return localStorage.getItem("pb_consent"); } catch(e){ return null; } }
+  function setConsent(v){
+    try { localStorage.setItem("pb_consent", v); } catch(e){}
+    if (typeof window.gtag === "function") window.gtag("consent", "update", {
+      ad_storage:v, ad_user_data:v, ad_personalization:v, analytics_storage:v });
+  }
+  function showBanner(){
+    if (document.getElementById("cookie")) return;
+    var b = document.createElement("div");
+    b.id = "cookie"; b.className = "cookie"; b.setAttribute("role", "dialog");
+    b.setAttribute("aria-label", "Cookies");
+    b.innerHTML = '<p>J\'utilise un cookie Google Ads pour savoir si mes annonces m\'amènent des appels. Rien d\'autre. <a href="/confidentialite/#cookies">En savoir plus</a></p>' +
+      '<div class="cookie-btns"><button type="button" class="btn btn-cookie" data-c="denied">Refuser</button>' +
+      '<button type="button" class="btn btn-cookie" data-c="granted">Accepter</button></div>';
+    b.addEventListener("click", function(e){
+      var v = e.target.getAttribute && e.target.getAttribute("data-c");
+      if (!v) return;
+      setConsent(v); b.parentNode.removeChild(b);
+    });
+    document.body.appendChild(b);
+  }
+  if (!getConsent()) showBanner();
+  $$(".js-cookies").forEach(function(a){
+    a.addEventListener("click", function(e){ e.preventDefault(); showBanner(); });
+  });
 
   $$(".js-phone-display").forEach(function(n){ n.textContent = CONFIG.phoneDisplay; });
   $$(".js-call").forEach(function(a){
