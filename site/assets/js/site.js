@@ -47,7 +47,7 @@ var CONFIG = {
     var b = document.createElement("div");
     b.id = "cookie"; b.className = "cookie"; b.setAttribute("role", "dialog");
     b.setAttribute("aria-label", "Cookies");
-    b.innerHTML = '<p>J\'utilise un cookie Google Ads pour savoir si mes annonces m\'amènent des appels. Rien d\'autre. <a href="/confidentialite/#cookies">En savoir plus</a></p>' +
+    b.innerHTML = '<p>Un cookie m\'aide à savoir si mes annonces Google fonctionnent. <a href="/confidentialite/#cookies">En savoir plus</a></p>' +
       '<div class="cookie-btns"><button type="button" class="btn btn-cookie" data-c="denied">Refuser</button>' +
       '<button type="button" class="btn btn-cookie" data-c="granted">Accepter</button></div>';
     b.addEventListener("click", function(e){

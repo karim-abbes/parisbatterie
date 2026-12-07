@@ -215,10 +215,10 @@ legend{font:700 1.35rem/1.1 var(--ff-display);color:var(--bitume);margin-bottom:
 .redem .redem-prix{margin:0;font-size:1.15rem}
 
 /* bandeau cookies */
-.cookie{position:fixed;left:.75rem;right:.75rem;bottom:calc(80px + env(safe-area-inset-bottom));z-index:60;max-width:30rem;margin:0 auto;background:var(--blanc);color:var(--bitume);border:1px solid #C9CFD9;border-radius:var(--radius-ctrl);box-shadow:0 14px 30px -12px rgba(15,38,69,.45);padding:var(--s4)}
-.cookie p{margin:0 0 var(--s3);font-size:.98rem}
+.cookie{position:fixed;left:.75rem;right:.75rem;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;max-width:26rem;margin:0 auto;background:var(--blanc);color:var(--bitume);border:1px solid #C9CFD9;border-radius:var(--radius-ctrl);box-shadow:0 10px 24px -14px rgba(15,38,69,.45);padding:.7rem .8rem}
+.cookie p{margin:0 0 .55rem;font-size:.9rem;line-height:1.4}
 .cookie-btns{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
-.btn-cookie{min-height:46px;background:var(--blanc);color:var(--email);border-color:var(--email);font-size:1rem}
+.btn-cookie{min-height:40px;padding:0 .8rem;background:var(--blanc);color:var(--email);border-color:#C9CFD9;font-size:.95rem}
 .btn-cookie:hover{background:var(--pave)}
 @media (min-width:900px){.cookie{left:auto;right:1rem;bottom:1rem;margin:0}}
 
