@@ -47,8 +47,8 @@ var CONFIG = {
     var b = document.createElement("div");
     b.id = "cookie"; b.className = "cookie"; b.setAttribute("role", "dialog");
     b.setAttribute("aria-label", "Cookies");
-    b.innerHTML = '<p>Un cookie m\'aide à savoir si mes annonces Google fonctionnent. <a href="/confidentialite/#cookies">En savoir plus</a></p>' +
-      '<div class="cookie-btns"><button type="button" class="btn btn-cookie" data-c="denied">Refuser</button>' +
+    b.innerHTML = '<p>Ce site utilise des cookies. <a href="/confidentialite/#cookies">En savoir plus</a></p>' +
+      '<div class="cookie-btns"><button type="button" class="btn btn-cookie" data-c="denied">Continuer sans accepter</button>' +
       '<button type="button" class="btn btn-cookie" data-c="granted">Accepter</button></div>';
     b.addEventListener("click", function(e){
       var v = e.target.getAttribute && e.target.getAttribute("data-c");
