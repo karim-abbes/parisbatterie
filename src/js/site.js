@@ -20,7 +20,7 @@ var CONFIG = {
   },
   /* Microsoft Clarity : identifiant du projet (clarity.microsoft.com > Paramètres > Vue d'ensemble).
      Chargé seulement si le visiteur a cliqué « Accepter » dans le bandeau. Vide = jamais chargé. */
-  clarity: ""
+  clarity: "zpqgh7yhqb"
 };
 
 (function(){
