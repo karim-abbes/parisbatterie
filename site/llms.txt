@@ -4,7 +4,7 @@
 
 ## L'essentiel
 
-- Service : remplacement de batterie 12 V de voiture (essence, diesel, hybride pour la batterie 12 V, véhicules Start & Stop EFB et AGM).
+- Service : remplacement de batterie 12 V de voiture (essence, diesel, hybride pour la batterie 12 V, véhicules Start & Stop EFB et AGM) et redémarrage sur place d'une batterie déchargée.
 - Zone : Paris (75), Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94).
 - Horaires : 7 jours sur 7, de 7 h à 21 h.
 - Délai : en général dans les deux heures, selon les disponibilités ; l'heure d'arrivée est confirmée au téléphone.
@@ -19,6 +19,7 @@
 - Batterie Start & Stop EFB : 229 €
 - Batterie Start & Stop AGM : 299 €
 - Déplacement avec diagnostic seul, si la batterie est bonne : 49 €
+- Redémarrage sur place au booster, avec test de la batterie : à partir de 49 € (prix ferme annoncé avant le départ)
 
 Le prix exact est annoncé avant le déplacement, à partir de la plaque d'immatriculation. Pas de supplément urgence.
 
