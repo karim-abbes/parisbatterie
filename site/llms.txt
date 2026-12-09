@@ -17,7 +17,8 @@
 - Batterie standard, citadine ou compacte : 169 €
 - Batterie standard grande capacité : 199 €
 - Batterie Start & Stop EFB : 229 €
-- Batterie Start & Stop AGM : 299 €
+- Batterie Start & Stop AGM, jusqu'à 70 Ah : 299 €
+- Batterie Start & Stop AGM, 80 Ah et plus (Golf TDI, Classe A récente, berlines et SUV allemands) : 349 €
 - Déplacement avec diagnostic seul, si la batterie est bonne : 49 €
 - Redémarrage sur place au booster, avec test de la batterie : à partir de 49 € (prix ferme annoncé avant le départ)
 

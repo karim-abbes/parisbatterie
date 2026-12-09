@@ -11,7 +11,7 @@ var CONFIG = {
   formspree:    "https://formspree.io/f/myewqqvl",
   gbpUrl:       "https://maps.app.goo.gl/mFaKsCkPHjoSyPVQ8",
   callbackDelay:"15 minutes",
-  prices: { std:169, big:199, efb:229, agm:299, diag:49, restart:49 },
+  prices: { std:169, big:199, efb:229, agm:299, agm80:349, diag:49, restart:49 },
   /* Google Ads : identifiant du compte et libellé de chaque action de conversion
      (Outils > Conversions > l'action > Configuration de la balise). Vide = non envoyée. */
   ads: {

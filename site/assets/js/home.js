@@ -72,7 +72,7 @@
       var head = ss === "oui" ? "Start & Stop&nbsp;: EFB ou AGM selon le modèle" : "On identifie votre batterie avec la plaque";
       forfait = ss === "oui" ? "Start & Stop" : "à identifier";
       html = '<h3>' + head + '</h3>' +
-        '<p class="price">' + CONFIG.prices.efb + ' € <small>ou</small> ' + CONFIG.prices.agm + ' €</p>' +
+        '<p class="price">' + CONFIG.prices.efb + ' € <small>à</small> ' + CONFIG.prices.agm80 + ' €</p>' +
         '<p>Le type de batterie dépend du modèle exact. Envoyez votre plaque&nbsp;: je vous confirme le forfait ferme en quelques minutes, avant de partir.</p>' +
         '<a class="btn btn-wa js-wa" href="#">Envoyer ma plaque sur WhatsApp</a>' +
         '<a class="btn btn-call js-call-dyn" href="tel:'+CONFIG.phoneIntl+'">Appeler</a>';

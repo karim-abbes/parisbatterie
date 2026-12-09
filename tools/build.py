@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site")
 SITE = "https://parisbatterie.fr"
 TODAY = date.today().isoformat()  # date des <lastmod> du sitemap
-V = "20261208a"  # version des fichiers CSS/JS (à changer après modification)
+V = "20261209a"  # version des fichiers CSS/JS (à changer après modification)
 TEL_I, TEL_D, EMAIL = "+33781991338", "07 81 99 13 38", "contact@parisbatterie.fr"
 BIZ_ID = SITE + "/#entreprise"
 ADS_ID = "AW-18109183112"  # compte Google Ads (le même que Fortivan, campagne séparée)
@@ -254,7 +254,8 @@ def prices_block(bg="", title="Les prix, déplacement compris"):
         <tr><th scope="row">Standard<span>Plomb classique</span></th><td>Citadines et compactes sans Start &amp; Stop</td><td class="p"><span data-price="std">169</span> €</td></tr>
         <tr><th scope="row">Standard grande capacité<span>Plomb classique, 70 Ah et plus</span></th><td>Berlines, SUV, monospaces, utilitaires et diesels sans Start &amp; Stop</td><td class="p"><span data-price="big">199</span> €</td></tr>
         <tr><th scope="row">Start &amp; Stop EFB<span>Batterie renforcée</span></th><td>La plupart des voitures Start &amp; Stop</td><td class="p"><span data-price="efb">229</span> €</td></tr>
-        <tr><th scope="row">Start &amp; Stop AGM<span>Haute performance</span></th><td>Récupération d'énergie au freinage, premium, beaucoup d'hybrides</td><td class="p"><span data-price="agm">299</span> €</td></tr>
+        <tr><th scope="row">Start &amp; Stop AGM<span>Haute performance, jusqu'à 70 Ah</span></th><td>Récupération d'énergie au freinage, premium, beaucoup d'hybrides</td><td class="p"><span data-price="agm">299</span> €</td></tr>
+        <tr><th scope="row">Start &amp; Stop AGM grande capacité<span>Haute performance, 80 Ah et plus</span></th><td>Golf TDI, Classe A récente, berlines et SUV allemands</td><td class="p"><span data-price="agm80">349</span> €</td></tr>
       </tbody>
     </table>
     <div class="inclus">
@@ -371,7 +372,7 @@ def service_ld(path, name, area):
     return {"@type": "Service", "@id": SITE + path + "#service", "name": name,
             "serviceType": "Remplacement de batterie automobile à domicile",
             "provider": {"@id": BIZ_ID}, "areaServed": area,
-            "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "169", "highPrice": "299", "offerCount": "4"}}
+            "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "169", "highPrice": "349", "offerCount": "5"}}
 
 # ------------------------------------------------------------------ pages départements
 DEPT_CONTENT = {
@@ -531,7 +532,7 @@ def ss_page():
         hero(crumbs, "Paris et petite couronne, depuis 2017", "Batterie Start &amp; Stop&nbsp;: je la change chez vous",
              "EFB ou AGM, la bonne technologie pour votre voiture, déclarée au calculateur quand le modèle l'exige. Sur place, en 30 minutes environ.",
              "Batterie Start &amp; Stop posée et déclarée", '<span data-price="efb">229</span> €<small>EFB</small>',
-             'AGM&nbsp;: <span data-price="agm">299</span> €. Déplacement, pose, déclaration et reprise de l\'ancienne batterie compris.', "start-stop"),
+             'AGM&nbsp;: <span data-price="agm">299</span> € jusqu\'à 70 Ah, <span data-price="agm80">349</span> € en 80 Ah et plus. Déplacement, pose, déclaration et reprise de l\'ancienne batterie compris.', "start-stop"),
         f"""<section class="block" aria-labelledby="h-signes">
   <div class="wrap two">
     <div class="prose">
@@ -555,7 +556,7 @@ def ss_page():
       <h3>EFB, batterie renforcée</h3>
       <p>Elle équipe la plupart des Start &amp; Stop d'entrée et de milieu de gamme. Forfait posé&nbsp;: <span data-price="efb">229</span> €.</p>
       <h3>AGM, haute performance</h3>
-      <p>Pour les voitures qui récupèrent l'énergie au freinage, beaucoup de modèles premium et d'hybrides. Forfait posé&nbsp;: <span data-price="agm">299</span> €.</p>
+      <p>Pour les voitures qui récupèrent l'énergie au freinage, beaucoup de modèles premium et d'hybrides. Forfait posé&nbsp;: <span data-price="agm">299</span> € jusqu'à 70 Ah, <span data-price="agm80">349</span> € en 80 Ah et plus (Golf TDI, Classe A récente, berlines et SUV allemands).</p>
       <p>Avec votre plaque d'immatriculation, je sais laquelle demande votre voiture. Je ne pose jamais une technologie inférieure à celle d'origine.</p>
     </div>
     <figure class="ss-fig" style="margin:0">
@@ -594,7 +595,7 @@ def ss_page():
                                          [{"@type": "City", "name": "Paris"}] + [{"@type": "AdministrativeArea", "name": n} for _, n, _ in DEPTS[1:]]),
           faq_ld(SS_FAQ)]
     return dict(path=path, title="Batterie Start & Stop à domicile, EFB, AGM | Paris Batterie",
-                desc="Batterie Start & Stop à changer ? EFB ou AGM posée chez vous et déclarée à la voiture, à Paris et en petite couronne. 229 € ou 299 €, paiement après.",
+                desc="Batterie Start & Stop à changer ? EFB ou AGM posée chez vous et déclarée à la voiture, à Paris et en petite couronne. 229 € à 349 €, paiement après.",
                 main=main, ld=ld, zone="")
 
 # ------------------------------------------------------------------ pages légales
@@ -651,7 +652,8 @@ CGV = f"""
   <tr><th>Batterie standard</th><td>169 €</td></tr>
   <tr><th>Batterie standard grande capacité</th><td>199 €</td></tr>
   <tr><th>Batterie Start &amp; Stop EFB</th><td>229 €</td></tr>
-  <tr><th>Batterie Start &amp; Stop AGM</th><td>299 €</td></tr>
+  <tr><th>Batterie Start &amp; Stop AGM, jusqu'à 70 Ah</th><td>299 €</td></tr>
+  <tr><th>Batterie Start &amp; Stop AGM, 80 Ah et plus</th><td>349 €</td></tr>
   <tr><th>Déplacement avec diagnostic, sans remplacement</th><td>49 €</td></tr>
   <tr><th>Redémarrage sur place, avec test de la batterie</th><td>à partir de 49 €</td></tr>
 </table>
@@ -749,7 +751,7 @@ def home_page():
     faq = [(clean(q), clean(a)) for q, a in faqs]
     ld = [
         {"@type": "AutoRepair", "@id": BIZ_ID, "name": "Paris Batterie", "url": SITE + "/",
-         "image": SITE + "/assets/images/og-image.jpg", "telephone": TEL_I, "email": EMAIL, "priceRange": "49 € – 299 €",
+         "image": SITE + "/assets/images/og-image.jpg", "telephone": TEL_I, "email": EMAIL, "priceRange": "49 € – 349 €",
          "foundingDate": "2017",
          "address": {"@type": "PostalAddress", "streetAddress": "52 allée du Luxembourg", "postalCode": "93320",
                      "addressLocality": "Les Pavillons-sous-Bois", "addressRegion": "Île-de-France", "addressCountry": "FR"},
@@ -766,7 +768,8 @@ def home_page():
              {"@type": "Offer", "name": "Batterie standard, citadine ou compacte", "price": "169", "priceCurrency": "EUR"},
              {"@type": "Offer", "name": "Batterie standard grande capacité", "price": "199", "priceCurrency": "EUR"},
              {"@type": "Offer", "name": "Batterie Start & Stop EFB", "price": "229", "priceCurrency": "EUR"},
-             {"@type": "Offer", "name": "Batterie Start & Stop AGM", "price": "299", "priceCurrency": "EUR"},
+             {"@type": "Offer", "name": "Batterie Start & Stop AGM, jusqu'à 70 Ah", "price": "299", "priceCurrency": "EUR"},
+             {"@type": "Offer", "name": "Batterie Start & Stop AGM, 80 Ah et plus", "price": "349", "priceCurrency": "EUR"},
              {"@type": "Offer", "name": "Déplacement avec diagnostic, batterie non remplacée", "price": "49", "priceCurrency": "EUR"},
              {"@type": "Offer", "name": "Redémarrage sur place au booster, avec test de la batterie",
               "priceSpecification": {"@type": "PriceSpecification", "minPrice": "49", "priceCurrency": "EUR"}}]},

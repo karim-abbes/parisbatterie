@@ -49,8 +49,10 @@ domicile, au travail ou au parking, à Paris et en petite couronne.
 - Horaires affichés : 7 jours sur 7, de 7 h à 21 h. Délai : « en général
   moins de 2 h, selon disponibilités ». Durée : environ 30 minutes sur place.
 - Prix TTC, déplacement compris : standard 169 €, standard grande capacité
-  199 €, Start & Stop EFB 229 €, Start & Stop AGM 299 €, déplacement avec
-  diagnostic sans remplacement 49 €, redémarrage à partir de 49 €. Même montant de 49 € si le client est
+  199 €, Start & Stop EFB 229 €, Start & Stop AGM jusqu'à 70 Ah 299 €,
+  Start & Stop AGM 80 Ah et plus 349 € (Golf TDI, Classe A récente, berlines
+  et SUV allemands), déplacement avec diagnostic sans remplacement 49 €,
+  redémarrage à partir de 49 €. Même montant de 49 € si le client est
   absent ou annule après le départ. Pas de supplément soir, week-end, urgence.
 - Paiement **après** l'intervention, sans acompte : carte sur place ou lien
   de paiement par SMS ; virement pour les professionnels.
@@ -60,6 +62,11 @@ domicile, au travail ou au parking, à Paris et en petite couronne.
   des garanties légales.
 - Expérience : « remplacement de batteries à domicile en Île-de-France
   **depuis 2017** ». Ne pas écrire « depuis 10 ans » (faux).
+- **Pourquoi deux prix AGM (décision du 9 décembre 2026)** : une AGM 80 Ah
+  Varta coûte 147 à 214 € TTC en ligne, donc 299 € ne laissait presque plus
+  de marge sur les grosses AGM. Prix identiques à ceux de
+  batterie-start-and-stop.fr depuis le 09/12/2026 : tout changement de prix
+  se répercute sur les deux sites. Clé `agm80` dans `CONFIG.prices`.
 - Les prix sont centralisés dans `CONFIG` (`src/js/site.js`) **et** écrits en
   dur dans `tools/build.py` (tableaux, JSON-LD, CGV) et `static/llms.txt` :
   un changement de prix se fait aux trois endroits, puis on régénère.
@@ -211,6 +218,8 @@ Pages générées : `/`, `/batterie-start-stop/`, `/paris-75/`,
 - 7 décembre 2026 : balise Google Ads + bandeau de consentement, offre
   redémarrage (à partir de 49 €), 2 avis Google, nom de l'entrepreneur,
   médiateur retiré.
+- 9 décembre 2026 : la ligne AGM se divise en deux (jusqu'à 70 Ah 299 €,
+  80 Ah et plus 349 €), alignée sur batterie-start-and-stop.fr.
 
 ## Infrastructure partagée (règle du playbook)
 
