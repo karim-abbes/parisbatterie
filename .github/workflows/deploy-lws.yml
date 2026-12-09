@@ -1,0 +1,111 @@
+# Mise en ligne automatique de parisbatterie.fr chez LWS.
+# À chaque push sur main qui modifie site/, le contenu de site/ est envoyé
+# par FTP à la racine web LWS, puis le site en ligne est comparé aux fichiers
+# du dépôt. Lancement manuel possible : onglet Actions > « Mise en ligne LWS »
+# > Run workflow.
+#
+# Secrets à créer dans Settings > Secrets and variables > Actions :
+#   FTP_HOST      serveur FTP indiqué dans le panneau LWS
+#   FTP_USER      identifiant FTP
+#   FTP_PASSWORD  mot de passe FTP
+#   FTP_DIR       dossier de la racine web vu depuis le FTP (ex. /www ou /htdocs)
+#
+# Sécurités :
+# - aucun fichier n'est jamais supprimé sur le serveur (pas de --delete) ;
+# - l'envoi s'arrête si FTP_DIR ne contient pas déjà le site Paris Batterie
+#   (dossiers paris-75 et batterie-start-stop), pour ne jamais écraser
+#   un autre site hébergé sur le même compte LWS.
+
+name: Mise en ligne LWS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy-lws.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-lws
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_DIR: ${{ secrets.FTP_DIR }}
+      SITE_URL: https://parisbatterie.fr
+    steps:
+      - name: Vérifier que les secrets FTP existent
+        id: secrets
+        run: |
+          missing=""
+          for v in FTP_HOST FTP_USER FTP_PASSWORD FTP_DIR; do
+            [ -n "${!v}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::warning::Secrets manquants :$missing. Rien n'a été envoyé."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ok == 'true'
+
+      - name: Installer lftp
+        if: steps.secrets.outputs.ok == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Contrôler le dossier de destination
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          # TLS si le serveur le propose. Le certificat mutualisé de LWS ne porte
+          # pas forcément le nom du serveur FTP, d'où l'absence de vérification.
+          cat > ~/.lftprc <<'EOF'
+          set ftp:ssl-allow yes
+          set ssl:verify-certificate no
+          set net:max-retries 2
+          set net:timeout 30
+          set cmd:fail-exit yes
+          EOF
+          # Le dossier doit déjà contenir le site Paris Batterie : on y cherche
+          # les dossiers paris-75 et batterie-start-stop. (Pas de « cat » :
+          # lftp reste bloqué quand le fichier n'existe pas.)
+          listing=$(timeout 60 lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "cls -1 \"$FTP_DIR/\"; bye" || true)
+          if ! printf '%s\n' "$listing" | grep -Eq '(^|/)paris-75/?$' || ! printf '%s\n' "$listing" | grep -Eq '(^|/)batterie-start-stop/?$'; then
+            echo "::error::$FTP_DIR ne contient pas le site Paris Batterie (dossiers paris-75 et batterie-start-stop introuvables), ou la connexion FTP a échoué. Envoi annulé pour ne rien écraser. Vérifier FTP_HOST, FTP_USER, FTP_PASSWORD et FTP_DIR."
+            exit 1
+          fi
+          echo "Dossier de destination reconnu."
+
+      - name: Envoyer site/ chez LWS
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          # Les assets d'abord, puis les pages qui les appellent.
+          # Commandes sur une seule ligne : lftp -e n'exécute pas un bloc multiligne.
+          timeout 300 lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "mirror -R --verbose --no-perms site/assets \"$FTP_DIR/assets\"; mirror -R --verbose --no-perms site \"$FTP_DIR\"; bye"
+
+      - name: Vérifier le site en ligne
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          sleep 5
+          fail=0
+          for f in index.html batterie-start-stop/index.html assets/js/site.js llms.txt robots.txt; do
+            url="$SITE_URL/${f%index.html}"
+            if curl -fsS "$url?nocache=$GITHUB_RUN_ID" | cmp -s - "site/$f"; then
+              echo "OK  $url"
+            else
+              echo "::error::Différent du dépôt : $url"
+              fail=1
+            fi
+          done
+          exit $fail

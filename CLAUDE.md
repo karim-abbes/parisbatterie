@@ -13,9 +13,17 @@ domicile, au travail ou au parking, à Paris et en petite couronne.
 - Hébergement : **LWS** (hébergement mutualisé Apache, DNS `lwsdns.com`).
   **Ce n'est pas Cloudflare Pages** : pas de fichier `_headers`, les réglages
   serveur passent par `static/.htaccess`.
-- Mise en ligne : **manuelle**, en envoyant le contenu du dossier `site/` à la
-  racine web LWS (`www/` ou `public_html/`) via le gestionnaire de fichiers ou
-  FTP. Un push GitHub ne déploie rien.
+- Mise en ligne : **automatique depuis le 9 décembre 2026**. Un push sur
+  `main` qui modifie `site/` lance la GitHub Action « Mise en ligne LWS »
+  (`.github/workflows/deploy-lws.yml`) : elle envoie `site/` par FTP (lftp) à
+  la racine web LWS, puis compare le site en ligne aux fichiers du dépôt.
+  Gratuit (dépôt public). Secrets GitHub : `FTP_HOST`, `FTP_USER`,
+  `FTP_PASSWORD`, `FTP_DIR` (saisis par l'utilisateur, jamais dans le chat).
+  Sécurités : aucune suppression sur le serveur ; envoi annulé si `FTP_DIR`
+  ne contient pas déjà `paris-75/` et `batterie-start-stop/`. Tant que les
+  secrets manquent, l'action ne fait rien (avertissement) : envoi manuel du
+  contenu de `site/` via le gestionnaire de fichiers LWS. **Conséquence :
+  tout push sur `main` part en ligne. Vérifier avant de pousser.**
 - Stack : HTML / CSS / JS natifs, générés par un petit script Python
   (`tools/build.py`). Aucune dépendance, aucun CDN, aucun framework.
 - Dépôt : `karim-abbes/parisbatterie`.
@@ -129,7 +137,10 @@ Pages générées : `/`, `/batterie-start-stop/`, `/paris-75/`,
    `tools/build.py` (cache navigateur de 7 jours).
 4. Vérifier le rendu (voir plus bas), puis committer **les sources et
    `site/`** ensemble.
-5. L'utilisateur envoie le contenu de `site/` chez LWS.
+5. Pousser sur `main` : l'action « Mise en ligne LWS » envoie le site, puis
+   contrôler qu'elle est verte (`gh api repos/karim-abbes/parisbatterie/actions/runs?per_page=1`).
+   Un fichier supprimé du dépôt reste sur le serveur : le retirer à la main
+   chez LWS.
 
 ## Règles techniques
 
@@ -193,6 +204,9 @@ Pages générées : `/`, `/batterie-start-stop/`, `/paris-75/`,
   écrasé par celui du dépôt.
 - `www.parisbatterie.fr` et `parisbatterie.fr` répondaient tous les deux :
   `.htaccess` redirige en 301 vers l'adresse sans www.
+- lftp : `-e` n'exécute pas un bloc de commandes sur plusieurs lignes (rien
+  n'est envoyé, sans erreur) ; et `cat` d'un fichier absent reste bloqué.
+  Garder les commandes sur une ligne et `cmd:fail-exit yes`.
 - Ouvrir une page en double-cliquant le fichier (`file://`) casse les chemins
   absolus (`/assets/…`) : toujours tester via un petit serveur local.
 
@@ -219,7 +233,8 @@ Pages générées : `/`, `/batterie-start-stop/`, `/paris-75/`,
   redémarrage (à partir de 49 €), 2 avis Google, nom de l'entrepreneur,
   médiateur retiré.
 - 9 décembre 2026 : la ligne AGM se divise en deux (jusqu'à 70 Ah 299 €,
-  80 Ah et plus 349 €), alignée sur batterie-start-and-stop.fr.
+  80 Ah et plus 349 €), alignée sur batterie-start-and-stop.fr. Mise en
+  ligne automatique par GitHub Action (FTP vers LWS).
 
 ## Infrastructure partagée (règle du playbook)
 
